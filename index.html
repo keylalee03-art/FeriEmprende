@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FeriEmprende 2026 · Colegio Santo Toribio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:    #0B1744;
+      --navy-2:  #152060;
+      --electric:#FFE500;
+      --coral:   #FF5C3A;
+      --mint:    #00D4A4;
+      --white:   #FFFFFF;
+      --off:     #F4F5F8;
+      --text:    #0B1744;
+      --muted:   #6B7280;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(11,23,68,0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 3px solid var(--electric);
+    }
+    .nav-brand {
+      display: flex; flex-direction: column;
+    }
+    .nav-brand span:first-child {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 800;
+      color: var(--electric); letter-spacing: 0.05em;
+    }
+    .nav-brand span:last-child {
+      font-size: 0.65rem; color: rgba(255,255,255,0.5);
+      letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--electric); }
+    .nav-cta {
+      background: var(--electric); color: var(--navy);
+      padding: 0.55rem 1.3rem; border-radius: 6px;
+      font-size: 0.8rem; font-weight: 700;
+      text-decoration: none; transition: transform 0.2s, opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      padding: 8rem 3rem 5rem;
+      position: relative; overflow: hidden;
+    }
+
+    /* Grid background */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,229,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,229,0,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Big decorative number */
+    .hero-bg-num {
+      position: absolute; right: -2%;
+      top: 50%; transform: translateY(-50%);
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(18rem, 30vw, 30rem);
+      font-weight: 800; line-height: 1;
+      color: rgba(255,229,0,0.04);
+      user-select: none; pointer-events: none;
+      letter-spacing: -0.05em;
+    }
+
+    /* Geometric accent blobs */
+    .hero-circle {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); pointer-events: none;
+    }
+    .hero-circle-1 { width: 400px; height: 400px; background: rgba(255,92,58,0.15); top: -10%; right: 20%; }
+    .hero-circle-2 { width: 300px; height: 300px; background: rgba(0,212,164,0.1); bottom: -5%; left: 15%; }
+
+    .hero-content { position: relative; z-index: 2; max-width: 750px; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.7s ease both;
+    }
+    .eyebrow-line { width: 40px; height: 3px; background: var(--electric); border-radius: 2px; }
+    .eyebrow-text {
+      font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--electric); font-weight: 600;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800; line-height: 1.0;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+      animation: fadeUp 0.8s ease 0.1s both;
+    }
+    .hero h1 .highlight {
+      color: var(--electric);
+      display: inline-block;
+      position: relative;
+    }
+    .hero h1 .highlight::after {
+      content: '';
+      position: absolute; bottom: 4px; left: 0; right: 0; height: 4px;
+      background: var(--coral); border-radius: 2px;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.65); line-height: 1.7;
+      margin: 1.8rem 0 2.5rem; max-width: 560px;
+      animation: fadeUp 0.9s ease 0.2s both;
+      font-weight: 300;
+    }
+
+    .hero-meta {
+      display: flex; gap: 2rem; flex-wrap: wrap;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.9s ease 0.3s both;
+    }
+    .meta-item {
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .meta-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,229,0,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .meta-text { font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+    .meta-text strong { color: var(--white); display: block; font-size: 0.9rem; }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+    .btn-main {
+      background: var(--electric); color: var(--navy);
+      padding: 1rem 2.2rem; border-radius: 8px;
+      font-weight: 700; font-size: 0.9rem;
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 30px rgba(255,229,0,0.35);
+    }
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,229,0,0.45); }
+    .btn-ghost {
+      border: 2px solid rgba(255,255,255,0.25); color: white;
+      padding: 1rem 2.2rem; border-radius: 8px;
+      font-size: 0.9rem; text-decoration: none;
+      transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--electric); color: var(--electric); }
+
+    /* Ticker / marquee bar */
+    .ticker-bar {
+      background: var(--electric); padding: 0.7rem 0;
+      overflow: hidden; white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex; animation: ticker 25s linear infinite;
+    }
+    .ticker-item {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 0.8rem;
+      color: var(--navy); letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0 2rem;
+    }
+    .ticker-dot { color: var(--coral); font-size: 1.2rem; }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION BASES ── */
+    section { padding: 6rem 3rem; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--coral); margin-bottom: 1rem;
+    }
+    .tag::before { content: ''; width: 24px; height: 3px; background: var(--coral); border-radius: 2px; }
+    h2.sec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800; line-height: 1.1;
+      color: var(--navy); margin-bottom: 1rem;
+    }
+    h2.sec-title em { font-style: normal; color: var(--coral); }
+    h2.sec-title .y { color: var(--electric); background: var(--navy); padding: 0 6px; border-radius: 4px; }
+
+    /* ── ABOUT / PROPÓSITO ── */
+    .about { background: var(--off); }
+    .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: center; }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 1.02rem; }
+    .about-pillars { display: flex; flex-direction: column; gap: 1rem; }
+    .pillar {
+      background: var(--white); border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      border-left: 4px solid var(--electric);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pillar:nth-child(2) { border-color: var(--coral); }
+    .pillar:nth-child(3) { border-color: var(--mint); }
+    .pillar:hover { transform: translateX(6px); box-shadow: 4px 0 20px rgba(11,23,68,0.08); }
+    .pillar-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .pillar-text h4 { font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; font-size: 0.95rem; }
+    .pillar-text p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── GUÍA DE EMPRENDIMIENTO (HERO SECTION) ── */
+    .guia { background: var(--navy); position: relative; overflow: hidden; }
+    .guia::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,229,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,229,0,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .guia .tag { color: var(--electric); }
+    .guia .tag::before { background: var(--electric); }
+    .guia h2.sec-title { color: var(--white); }
+    .guia-intro {
+      color: rgba(255,255,255,0.6); font-size: 1rem; line-height: 1.7;
+      max-width: 560px; margin-bottom: 4rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,229,0,0.12);
+      border-radius: 16px; padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    }
+    .step-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,229,0,0.4);
+      transform: translateY(-4px);
+    }
+    .step-num {
+      position: absolute; top: -10px; right: 16px;
+      font-family: 'Syne', sans-serif;
+      font-size: 5rem; font-weight: 800;
+      color: rgba(255,229,0,0.05); line-height: 1;
+      pointer-events: none;
+    }
+    .step-ico {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.2rem;
+    }
+    .step-card:nth-child(1) .step-ico { background: rgba(255,229,0,0.12); }
+    .step-card:nth-child(2) .step-ico { background: rgba(255,92,58,0.15); }
+    .step-card:nth-child(3) .step-ico { background: rgba(0,212,164,0.12); }
+    .step-card:nth-child(4) .step-ico { background: rgba(255,229,0,0.12); }
+    .step-card:nth-child(5) .step-ico { background: rgba(255,92,58,0.15); }
+    .step-card:nth-child(6) .step-ico { background: rgba(0,212,164,0.12); }
+    .step-card:nth-child(7) .step-ico { background: rgba(255,229,0,0.12); }
+    .step-card:nth-child(8) .step-ico { background: rgba(255,92,58,0.15); }
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--electric); margin-bottom: 0.7rem;
+    }
+    .step-desc { font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+    .step-tips {
+      margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    .tip {
+      font-size: 0.78rem; color: rgba(255,255,255,0.5);
+      display: flex; align-items: flex-start; gap: 0.5rem;
+    }
+    .tip::before { content: '→'; color: var(--coral); flex-shrink: 0; }
+
+    /* ── RUBROS ── */
+    .rubros { background: var(--white); }
+    .rubros-intro { color: var(--muted); max-width: 560px; margin-bottom: 3.5rem; line-height: 1.7; }
+    .rubros-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .rubro-card {
+      background: var(--off); border-radius: 14px;
+      padding: 1.5rem 1rem; text-align: center;
+      border: 2px solid transparent;
+      transition: border-color 0.25s, transform 0.25s, background 0.25s;
+      cursor: default;
+    }
+    .rubro-card:hover {
+      border-color: var(--electric); background: var(--white);
+      transform: translateY(-4px);
+    }
+    .rubro-emoji { font-size: 2.2rem; display: block; margin-bottom: 0.7rem; }
+    .rubro-name { font-weight: 700; font-size: 0.82rem; color: var(--navy); }
+
+    /* ── REQUISITOS ── */
+    .requisitos { background: var(--off); }
+    .req-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .req-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.9rem; }
+    .req-item {
+      background: var(--white); border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      box-shadow: 0 2px 12px rgba(11,23,68,0.06);
+      transition: transform 0.2s;
+    }
+    .req-item:hover { transform: translateX(4px); }
+    .req-check {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--electric); color: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 800; flex-shrink: 0;
+    }
+    .req-text { font-size: 0.88rem; color: var(--text); line-height: 1.5; }
+    .req-text strong { display: block; font-weight: 700; margin-bottom: 0.15rem; }
+
+    /* Tip box on the right */
+    .tip-box {
+      background: var(--navy); border-radius: 20px;
+      padding: 2.5rem; color: white; position: sticky; top: 100px;
+    }
+    .tip-box-header {
+      display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.5rem;
+    }
+    .tip-box-icon { font-size: 2rem; }
+    .tip-box h3 {
+      font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800;
+      color: var(--electric);
+    }
+    .tip-box p { font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 1rem; }
+    .tip-quote {
+      border-left: 3px solid var(--coral);
+      padding: 1rem 1.2rem; margin: 1.5rem 0;
+      background: rgba(255,92,58,0.1); border-radius: 0 8px 8px 0;
+    }
+    .tip-quote p {
+      font-style: italic; font-size: 0.9rem;
+      color: rgba(255,255,255,0.8); margin: 0;
+    }
+    .tip-cta {
+      display: block; text-align: center;
+      background: var(--electric); color: var(--navy);
+      padding: 0.9rem; border-radius: 8px;
+      font-weight: 700; font-size: 0.85rem; text-decoration: none;
+      margin-top: 1.5rem; transition: opacity 0.2s;
+    }
+    .tip-cta:hover { opacity: 0.85; }
+
+    /* ── FAQ ── */
+    .faq { background: var(--white); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+    .faq-item {
+      background: var(--off); border-radius: 12px;
+      padding: 1.5rem 1.8rem; cursor: pointer;
+      border: 2px solid transparent; transition: border-color 0.2s;
+    }
+    .faq-item:hover { border-color: var(--electric); }
+    .faq-q {
+      font-weight: 700; font-size: 0.9rem; color: var(--navy);
+      margin-bottom: 0.6rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .faq-q span { color: var(--electric); font-size: 1.2rem; }
+    .faq-a { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── INSCRIPCIÓN CTA ── */
+    .cta-section {
+      background: var(--electric);
+      padding: 6rem 3rem; text-align: center;
+    }
+    .cta-section .tag { color: var(--navy); justify-content: center; }
+    .cta-section .tag::before { background: var(--navy); }
+    .cta-section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800; color: var(--navy);
+      margin-bottom: 1rem; line-height: 1.05;
+    }
+    .cta-section p { color: rgba(11,23,68,0.7); font-size: 1rem; max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-navy {
+      background: var(--navy); color: var(--electric);
+      padding: 1rem 2.5rem; border-radius: 8px;
+      font-weight: 700; font-size: 0.95rem; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 30px rgba(11,23,68,0.25);
+    }
+    .btn-navy:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(11,23,68,0.35); }
+    .btn-border-navy {
+      border: 2px solid var(--navy); color: var(--navy);
+      padding: 1rem 2.5rem; border-radius: 8px;
+      font-size: 0.95rem; text-decoration: none;
+      font-weight: 600; transition: background 0.2s;
+    }
+    .btn-border-navy:hover { background: rgba(11,23,68,0.08); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); padding: 3.5rem 3rem 2rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 2rem; border-bottom: 1px solid rgba(255,229,0,0.15);
+      flex-wrap: wrap; gap: 2rem;
+    }
+    .footer-brand span:first-child {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 800; color: var(--electric);
+      display: block; margin-bottom: 0.3rem;
+    }
+    .footer-brand span:last-child {
+      font-size: 0.75rem; color: rgba(255,255,255,0.4); letter-spacing: 0.1em;
+    }
+    .footer-links-group { display: flex; gap: 3rem; flex-wrap: wrap; }
+    .footer-col h5 {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.3); margin-bottom: 0.8rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--electric); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 1.5rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+    .footer-badge {
+      font-size: 0.7rem; color: rgba(255,255,255,0.3);
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .footer-badge span { color: var(--coral); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid, .req-layout, .faq-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      .hero-bg-num { display: none; }
+      .rubros-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">
+      <span>⚡ FeriEmprende 2026</span>
+      <span>Colegio Santo Toribio</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#guia">Guía</a></li>
+      <li><a href="#rubros">Rubros</a></li>
+      <li><a href="#requisitos">Requisitos</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#inscripcion" class="nav-cta">Inscríbete →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-circle-1 hero-circle"></div>
+    <div class="hero-circle-2 hero-circle"></div>
+    <div class="hero-bg-num">26</div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">Colegio Santo Toribio · Edición Anual 2026</span>
+      </div>
+
+      <h1>Tu idea<br>puede ser un<br><span class="highlight">negocio real</span></h1>
+
+      <p class="hero-sub">
+        La <strong>Feria de Emprendimiento</strong> es el espacio donde los estudiantes demuestran que el talento, la creatividad y el esfuerzo pueden generar valor — y por qué no, un ingreso extra.
+      </p>
+
+      <div class="hero-meta">
+        <div class="meta-item">
+          <div class="meta-icon">📅</div>
+          <div class="meta-text">
+            <strong>Octubre 2026</strong>
+            Evento Anual
+          </div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-icon">📍</div>
+          <div class="meta-text">
+            <strong>Patio Principal</strong>
+            Colegio Santo Toribio
+          </div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-icon">👥</div>
+          <div class="meta-text">
+            <strong>Todos los grados</strong>
+            Individual o en equipo
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-btns">
+        <a href="#guia" class="btn-main">¿Cómo empezar? →</a>
+        <a href="#inscripcion" class="btn-ghost">Inscribe tu stand</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-bar" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Emprendimiento</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Innovación</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Creatividad</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Talento Santo Toribio</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Tu primer negocio</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Genera valor</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Feria Anual 2026</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Emprendimiento</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Innovación</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Creatividad</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Talento Santo Toribio</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Tu primer negocio</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Genera valor</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Feria Anual 2026</span><span class="ticker-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="sobre">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <div class="tag">¿Qué es FeriEmprende?</div>
+          <h2 class="sec-title">Más que una feria,<br>es tu <em>primer paso</em></h2>
+          <p>FeriEmprende nace con una misión clara: demostrar que los estudiantes del Colegio Santo Toribio tienen el talento y la capacidad para crear, innovar y generar ingresos reales desde ahora.</p>
+          <p>Cada año, nuestros estudiantes presentan sus emprendimientos ante compañeros, docentes y familias — aprendiendo en la práctica lo que ningún libro puede enseñar del todo: cómo hacer que una idea funcione.</p>
+          <p>No importa el rubro, no importa si es la primera vez. Lo que importa es la iniciativa.</p>
+        </div>
+        <div class="about-pillars reveal">
+          <div class="pillar">
+            <div class="pillar-icon">💡</div>
+            <div class="pillar-text">
+              <h4>Descubre tus talentos</h4>
+              <p>Identifica qué sabes hacer bien y cómo convertirlo en algo que otros quieran comprar o contratar.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">💰</div>
+            <div class="pillar-text">
+              <h4>Genera tu primer ingreso</h4>
+              <p>Aprende a manejar dinero, fijar precios y obtener ganancias reales desde tu etapa escolar.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🔄</div>
+            <div class="pillar-text">
+              <h4>Evento que crece contigo</h4>
+              <p>La feria se realiza cada año — puedes mejorar tu emprendimiento y volver con más experiencia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUÍA DE EMPRENDIMIENTO -->
+  <section class="guia" id="guia">
+    <div class="container">
+      <div class="tag reveal">Guía para estudiantes</div>
+      <h2 class="sec-title reveal" style="color:white;">Lo básico para<br>iniciar tu <em style="color:var(--electric);">emprendimiento</em></h2>
+      <p class="guia-intro reveal">
+        ¿No sabes por dónde empezar? Aquí tienes los 8 elementos fundamentales que todo emprendedor — sin importar la edad — necesita tener claros antes de lanzarse.
+      </p>
+
+      <div class="steps-grid">
+
+        <div class="step-card reveal">
+          <div class="step-num">1</div>
+          <div class="step-ico">💡</div>
+          <h3 class="step-title">Tu Idea de Negocio</h3>
+          <p class="step-desc">Todo parte de una idea. Identifica un problema, una necesidad o algo que te apasione hacer. La mejor idea no es la más original, sino la más útil.</p>
+          <div class="step-tips">
+            <span class="tip">¿Qué problema resuelves o qué beneficio ofreces?</span>
+            <span class="tip">¿Ya existe algo parecido? ¿En qué eres diferente?</span>
+            <span class="tip">¿Puedes hacerlo realidad con tus recursos actuales?</span>
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-num">2</div>
+          <div class="step-ico">🏷️</div>
+          <h3 class="step-title">Nombre y Marca</h3>
+          <p class="step-desc">Tu marca es la primera impresión. Elige un nombre memorable, fácil de pronunciar y que refleje lo que ofreces. Diseña un logo simple pero llamativo.</p>
+          <div class="step-tips">
+            <span class="tip">Nombre corto, claro y fácil de recordar</span>
+            <span class="tip">Logo que puedas poner en etiquetas, bolsas o perfiles</span>
+            <span class="tip">Elige colores y estilo visual coherentes</span>
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-num">3</div>
+          <div class="step-ico">📦</div>
+          <h3 class="step-title">Producto o Servicio</h3>
+          <p class="step-desc">Define exactamente qué vas a vender: un producto físico (algo que se puede tocar) o un servicio (algo que haces tú). Ambos son válidos y tienen su mercado.</p>
+          <div class="step-tips">
+            <span class="tip">Describe tu oferta en una sola oración</span>
+            <span class="tip">¿Qué incluye? ¿Qué no incluye?</span>
+            <span class="tip">¿Tienes stock o produces bajo pedido?</span>
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-num">4</div>
+          <div class="step-ico">💰</div>
+          <h3 class="step-title">Precio y Costos</h3>
+          <p class="step-desc">Este es el paso más importante. Calcula cuánto te cuesta producir o brindar tu oferta, y fija un precio que cubra costos y te deje ganancia.</p>
+          <div class="step-tips">
+            <span class="tip">Costo total = materiales + tiempo + extras</span>
+            <span class="tip">Precio de venta = costo + tu ganancia (mínimo 30%)</span>
+            <span class="tip">Investiga cuánto cobra la competencia</span>
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-num">5</div>
+          <div class="step-ico">👥</div>
+          <h3 class="step-title">Tu Cliente Ideal</h3>
+          <p class="step-desc">No todos son tus clientes. Identifica a quién le vas a vender: ¿niños, jóvenes, adultos? ¿Compañeros del colegio, padres, vecinos? Cuanto más específico, mejor.</p>
+          <div class="step-tips">
+            <span class="tip">¿Quién tiene el problema que tú resuelves?</span>
+            <span class="tip">¿Dónde está? ¿Qué le gusta? ¿Cuánto gasta?</span>
+            <span class="tip">Habla con posibles clientes antes de lanzarte</span>
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-num">6</div>
+          <div class="step-ico">📱</div>
+          <h3 class="step-title">Promoción y Difusión</h3>
+          <p class="step-desc">Si nadie sabe que existes, nadie te comprará. Usa las redes sociales, el boca a boca y materiales visuales para dar a conocer tu emprendimiento.</p>
+          <div class="step-tips">
+            <span class="tip">Crea un perfil en Instagram o TikTok para tu marca</span>
+            <span class="tip">Haz flyers digitales o imprime tarjetas de presentación</span>
+            <span class="tip">Pide a amigos y familia que compartan tu negocio</span>
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-num">7</div>
+          <div class="step-ico">💼</div>
+          <h3 class="step-title">Capital Inicial</h3>
+          <p class="step-desc">Para empezar necesitas dinero. Calcula cuánto requieres para tu primer lote o servicio. Puedes iniciar con poco — la clave es empezar pequeño y crecer.</p>
+          <div class="step-tips">
+            <span class="tip">Lista todos los gastos necesarios para arrancar</span>
+            <span class="tip">Empieza con lo mínimo indispensable</span>
+            <span class="tip">Guarda las ganancias para reinvertir y crecer</span>
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-num">8</div>
+          <div class="step-ico">🎯</div>
+          <h3 class="step-title">Tu Stand en la Feria</h3>
+          <p class="step-desc">La feria es tu vitrina. Prepara una presentación atractiva: muestra tu producto, explica tu idea con claridad y demuestra por qué vale la pena comprarte.</p>
+          <div class="step-tips">
+            <span class="tip">Cartel con tu nombre, logo y precio visible</span>
+            <span class="tip">Muestras o demos de tu producto/servicio</span>
+            <span class="tip">Practica cómo presentar tu negocio en 1 minuto</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RUBROS -->
+  <section class="rubros" id="rubros">
+    <div class="container">
+      <div class="tag reveal">Categorías</div>
+      <h2 class="sec-title reveal">Cualquier rubro<br>es <em>bienvenido</em></h2>
+      <p class="rubros-intro reveal">No hay un tipo de negocio "correcto". Lo importante es que sea auténtico, viable y tuyo. Aquí algunos ejemplos de rubros que puedes explorar:</p>
+      <div class="rubros-grid reveal">
+        <div class="rubro-card"><span class="rubro-emoji">🍱</span><div class="rubro-name">Gastronomía</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">🎨</span><div class="rubro-name">Arte & Diseño</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">👗</span><div class="rubro-name">Moda & Ropa</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">💻</span><div class="rubro-name">Tecnología</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">📚</span><div class="rubro-name">Tutorías</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">🌿</span><div class="rubro-name">Plantas & Jardín</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">🧴</span><div class="rubro-name">Belleza & Cuidado</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">🎵</span><div class="rubro-name">Música & Audio</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">📸</span><div class="rubro-name">Fotografía</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">🧁</span><div class="rubro-name">Repostería</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">♻️</span><div class="rubro-name">Sostenibilidad</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">🎮</span><div class="rubro-name">Gaming & Digital</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">✂️</span><div class="rubro-name">Manualidades</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">🐾</span><div class="rubro-name">Mascotas</div></div>
+        <div class="rubro-card"><span class="rubro-emoji">💪</span><div class="rubro-name">Deporte & Salud</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUISITOS -->
+  <section class="requisitos" id="requisitos">
+    <div class="container">
+      <div class="req-layout">
+        <div>
+          <div class="tag reveal">Para participar</div>
+          <h2 class="sec-title reveal">Requisitos del <em>stand</em></h2>
+          <div class="req-list reveal">
+            <div class="req-item">
+              <div class="req-check">1</div>
+              <div class="req-text">
+                <strong>Ficha de inscripción completa</strong>
+                Nombre del emprendimiento, rubro, integrantes y una descripción breve de lo que ofrecen.
+              </div>
+            </div>
+            <div class="req-item">
+              <div class="req-check">2</div>
+              <div class="req-text">
+                <strong>Plan básico del negocio</strong>
+                Un documento sencillo con: idea, cliente, precio y cómo van a producir o brindar su servicio.
+              </div>
+            </div>
+            <div class="req-item">
+              <div class="req-check">3</div>
+              <div class="req-text">
+                <strong>Identidad visual</strong>
+                Nombre del negocio y un logo o cartel para su stand. Puede ser hecho a mano o digital.
+              </div>
+            </div>
+            <div class="req-item">
+              <div class="req-check">4</div>
+              <div class="req-text">
+                <strong>Producto o servicio listo</strong>
+                Deben tener al menos una muestra física, catálogo o demo de lo que ofrecen el día de la feria.
+              </div>
+            </div>
+            <div class="req-item">
+              <div class="req-check">5</div>
+              <div class="req-text">
+                <strong>Lista de precios visible</strong>
+                Todo debe tener precio claro. Si es un servicio, indicar cómo se cobra (por hora, por sesión, etc.).
+              </div>
+            </div>
+            <div class="req-item">
+              <div class="req-check">6</div>
+              <div class="req-text">
+                <strong>Autorización del tutor o docente</strong>
+                Carta firmada por un padre/madre de familia o tutor autorizando la participación.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-box reveal">
+          <div class="tip-box-header">
+            <span class="tip-box-icon">🚀</span>
+            <h3>Consejo de oro</h3>
+          </div>
+          <p>No esperes tener todo perfecto para empezar. El primer paso de cualquier emprendedor exitoso fue simplemente <strong style="color:white;">dar el primer paso</strong>.</p>
+          <p>La feria es un ambiente seguro y de aprendizaje. Aquí puedes equivocarte, ajustar y mejorar. Lo importante es intentarlo.</p>
+          <div class="tip-quote">
+            <p>"No tienes que ser grande para empezar, pero tienes que empezar para ser grande."</p>
+          </div>
+          <p style="font-size:0.8rem; color:rgba(255,255,255,0.4);">¿Tienes dudas sobre cómo armar tu plan de negocio? Habla con tu docente tutor o acércate a la organización de la feria — ¡estamos para ayudarte!</p>
+          <a href="#inscripcion" class="tip-cta">¡Quiero participar! →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="tag reveal">Preguntas Frecuentes</div>
+      <h2 class="sec-title reveal">Lo que todos<br><em>se preguntan</em></h2>
+      <div class="faq-grid reveal">
+
+        <div class="faq-item">
+          <div class="faq-q">¿Puedo participar solo o necesito un equipo? <span>+</span></div>
+          <div class="faq-a">Puedes participar de forma individual o en equipo de hasta 4 integrantes. Ambas modalidades son válidas y tienen el mismo valor en la evaluación.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">¿De qué grado en adelante puedo participar? <span>+</span></div>
+          <div class="faq-a">La feria está abierta a estudiantes de todos los grados de secundaria. No hay edad mínima ni máxima — si tienes una idea, puedes participar.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">¿Necesito invertir mucho dinero para mi stand? <span>+</span></div>
+          <div class="faq-a">No. De hecho, parte del aprendizaje es empezar con recursos mínimos. Lo que importa es la creatividad, la organización y las ganas. El colegio proporciona el espacio básico del stand.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">¿Puedo vender el día de la feria y quedarme con las ganancias? <span>+</span></div>
+          <div class="faq-a">¡Sí! Las ventas son tuyas. Esa es precisamente la idea — que experimentes lo que significa generar tu propio ingreso con tu propio esfuerzo.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">¿Los emprendimientos serán evaluados? <span>+</span></div>
+          <div class="faq-a">Sí. Un jurado de docentes evaluará aspectos como creatividad, viabilidad, presentación y conocimiento del negocio. Habrá reconocimientos para los mejores emprendimientos.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">¿Puedo repetir mi emprendimiento el próximo año? <span>+</span></div>
+          <div class="faq-a">¡Por supuesto! La feria es anual y muchos estudiantes vuelven con sus emprendimientos mejorados. Es una oportunidad de crecimiento continuo.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">¿Qué pasa si mi idea no es muy original? <span>+</span></div>
+          <div class="faq-a">No existe una idea "no original". Lo que hace especial a un negocio es la ejecución, la calidad y la atención al cliente. Muchos negocios exitosos hacen lo mismo que otros, ¡pero mejor!</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">¿Cuándo es el plazo máximo para inscribirse? <span>+</span></div>
+          <div class="faq-a">Las inscripciones cierran 3 semanas antes del evento. Inscríbete cuanto antes para recibir acompañamiento de los docentes durante la preparación de tu emprendimiento.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA INSCRIPCIÓN -->
+  <section class="cta-section" id="inscripcion">
+    <div class="container">
+      <div class="tag">¡Es tu momento!</div>
+      <h2>¿Listo para mostrar<br>tu emprendimiento?</h2>
+      <p>Inscríbete, prepara tu stand y demuestra que tienes lo que se necesita. La feria más esperada del año te espera.</p>
+      <div class="cta-btns">
+        <a href="#" class="btn-navy">Formulario de Inscripción →</a>
+        <a href="#guia" class="btn-border-navy">Repasar la guía</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span>⚡ FeriEmprende 2026</span>
+          <span>Colegio Santo Toribio · Feria Anual de Emprendimiento</span>
+        </div>
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h5>Navegación</h5>
+            <ul>
+              <li><a href="#sobre">Sobre la Feria</a></li>
+              <li><a href="#guia">Guía de Emprendimiento</a></li>
+              <li><a href="#rubros">Rubros</a></li>
+              <li><a href="#requisitos">Requisitos</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Contacto</h5>
+            <ul>
+              <li><a href="#">Coordinación Académica</a></li>
+              <li><a href="#">Tutores responsables</a></li>
+              <li><a href="#">Redes del colegio</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Colegio Santo Toribio · FeriEmprende — Todos los derechos reservados</p>
+        <div class="footer-badge">Evento anual <span>♥</span> hecho por y para estudiantes</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 90);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => io.observe(el));
+
+    // FAQ toggle feel
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('open');
+        const span = item.querySelector('.faq-q span');
+        span.textContent = item.classList.contains('open') ? '−' : '+';
+      });
+    });
+  </script>
+</body>
+</html>
